@@ -1,0 +1,242 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* BioSecure Farm Design System - Agricultural & Farmer-Friendly Theme */
+
+@layer base {
+  :root {
+    /* Core Brand Colors */
+    --background: 48 100% 98%;
+    --foreground: 138 20% 15%;
+    --surface: 0 0% 100%;
+    
+    /* Agricultural Green Palette */
+    --primary: 142 76% 36%;
+    --primary-light: 142 76% 50%;
+    --primary-dark: 142 76% 25%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Trust Blue Palette */
+    --secondary: 199 89% 48%;
+    --secondary-light: 199 89% 60%;
+    --secondary-foreground: 0 0% 100%;
+    
+    /* Biosecurity Status Colors */
+    --success: 120 100% 35%;
+    --success-light: 120 60% 95%;
+    --warning: 38 92% 50%;
+    --warning-light: 38 90% 95%;
+    --danger: 0 84% 60%;
+    --danger-light: 0 85% 97%;
+    
+    /* Neutral Palette */
+    --muted: 48 20% 95%;
+    --muted-foreground: 138 10% 45%;
+    --accent: 48 100% 95%;
+    --accent-foreground: 138 20% 15%;
+    
+    /* Interactive Elements */
+    --border: 48 20% 88%;
+    --input: 48 20% 92%;
+    --ring: 142 76% 36%;
+    
+    /* Gamification Colors */
+    --badge-gold: 45 100% 51%;
+    --badge-silver: 0 0% 75%;
+    --badge-bronze: 25 75% 47%;
+    
+    /* Card & Component Styles */
+    --card: var(--surface);
+    --card-foreground: var(--foreground);
+    --popover: var(--surface);
+    --popover-foreground: var(--foreground);
+    
+    /* Destructive kept for compatibility */
+    --destructive: var(--danger);
+    --destructive-foreground: var(--primary-foreground);
+    
+    /* Spacing & Layout */
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    /* Dark mode for agricultural theme */
+    --background: 138 20% 8%;
+    --foreground: 48 100% 95%;
+    --surface: 138 15% 12%;
+    
+    --primary: 142 76% 50%;
+    --primary-light: 142 76% 60%;
+    --primary-dark: 142 76% 35%;
+    
+    --secondary: 199 89% 60%;
+    --secondary-light: 199 89% 70%;
+    
+    --muted: 138 15% 15%;
+    --muted-foreground: 138 10% 60%;
+    --accent: 138 15% 18%;
+    --accent-foreground: 48 100% 95%;
+    
+    --border: 138 15% 20%;
+    --input: 138 15% 18%;
+    --ring: 142 76% 50%;
+    
+    --card: var(--surface);
+    --card-foreground: var(--foreground);
+    --popover: var(--surface);
+    --popover-foreground: var(--foreground);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+@layer components {
+  /* Farmer-Friendly UI Components */
+  .btn-farm {
+    @apply px-6 py-4 rounded-xl font-semibold text-base transition-all duration-200 active:scale-95 touch-manipulation;
+  }
+  
+  .btn-primary {
+    @apply btn-farm bg-primary hover:bg-primary-dark text-primary-foreground shadow-lg hover:shadow-xl;
+  }
+  
+  .btn-secondary {
+    @apply btn-farm bg-secondary hover:bg-secondary-light text-secondary-foreground shadow-lg hover:shadow-xl;
+  }
+  
+  .btn-success {
+    @apply btn-farm bg-success hover:opacity-90 text-white shadow-lg hover:shadow-xl;
+  }
+  
+  .btn-warning {
+    @apply btn-farm bg-warning hover:opacity-90 text-white shadow-lg hover:shadow-xl;
+  }
+  
+  .btn-danger {
+    @apply btn-farm bg-danger hover:opacity-90 text-white shadow-lg hover:shadow-xl;
+  }
+
+  /* Status Cards */
+  .status-card {
+    @apply rounded-xl p-6 shadow-lg transition-all duration-200 hover:shadow-xl;
+  }
+  
+  .status-success {
+    @apply status-card bg-success-light border-l-4 border-success;
+  }
+  
+  .status-warning {
+    @apply status-card bg-warning-light border-l-4 border-warning;
+  }
+  
+  .status-danger {
+    @apply status-card bg-danger-light border-l-4 border-danger;
+  }
+
+  /* Progress & Gamification */
+  .progress-bar {
+    @apply w-full bg-muted rounded-full h-3 overflow-hidden;
+  }
+  
+  .progress-fill {
+    @apply h-full bg-gradient-to-r from-primary to-primary-light transition-all duration-500 ease-out;
+  }
+  
+  .badge-achievement {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-medium;
+  }
+  
+  .badge-gold {
+    @apply badge-achievement text-white;
+    background-color: hsl(var(--badge-gold));
+  }
+  
+  .badge-silver {
+    @apply badge-achievement text-foreground;
+    background-color: hsl(var(--badge-silver));
+  }
+  
+  .badge-bronze {
+    @apply badge-achievement text-white;
+    background-color: hsl(var(--badge-bronze));
+  }
+
+  /* Icon Containers */
+  .icon-container {
+    @apply w-12 h-12 rounded-xl flex items-center justify-center text-xl;
+  }
+  
+  .icon-primary {
+    @apply icon-container bg-primary text-primary-foreground;
+  }
+  
+  .icon-secondary {
+    @apply icon-container bg-secondary text-secondary-foreground;
+  }
+  
+  .icon-success {
+    @apply icon-container bg-success text-white;
+  }
+  
+  .icon-warning {
+    @apply icon-container bg-warning text-white;
+  }
+  
+  .icon-danger {
+    @apply icon-container bg-danger text-white;
+  }
+
+  /* Mobile-First Touch Targets */
+  .touch-target {
+    @apply min-h-12 min-w-12 flex items-center justify-center touch-manipulation;
+  }
+  
+  .card-interactive {
+    @apply bg-card rounded-xl p-4 border border-border shadow-sm transition-all duration-200 hover:shadow-md active:scale-[0.98] touch-manipulation;
+  }
+
+  /* Accessibility & Readability */
+  .text-readable {
+    @apply text-base leading-relaxed;
+  }
+  
+  .heading-primary {
+    @apply text-2xl font-bold text-foreground mb-2;
+  }
+  
+  .heading-secondary {
+    @apply text-xl font-semibold text-foreground mb-1;
+  }
+  
+  .text-muted {
+    @apply text-muted-foreground text-readable;
+  }
+  
+  /* Gradient Backgrounds */
+  .bg-gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-light)));
+  }
+  
+  .bg-gradient-success {
+    background: linear-gradient(135deg, hsl(var(--success)), hsl(120 100% 45%));
+  }
+  
+  .bg-gradient-farm {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+  }
+  
+  /* Grid Pattern Background */
+  .bg-grid-pattern {
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+}
