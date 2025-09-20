@@ -101,7 +101,10 @@ export function Header() {
             </Select>
 
             {/* Notifications */}
-            <button className="relative p-2 text-muted-foreground hover:text-foreground transition-colors">
+            <button
+              className="relative p-2 text-muted-foreground hover:text-foreground transition-colors"
+              onClick={() => navigate("/alerts")}
+            >
               <Bell size={20} />
               <div className="absolute -top-1 -right-1 w-3 h-3 bg-danger rounded-full animate-pulse" />
             </button>

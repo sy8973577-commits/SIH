@@ -57,7 +57,7 @@ app.get('/', (req, res) => {
 // --- News Alert Cron Job ---
 
 
-cron.schedule('*/10 * * * * *', async () => {
+cron.schedule('0 */1 * * *', async () => {
   console.log('Fetching news alerts...');
   const articles = await fetchNews();
   if (articles && articles.length > 0) {

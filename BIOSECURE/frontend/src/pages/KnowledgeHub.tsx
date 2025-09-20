@@ -86,7 +86,10 @@ export default function KnowledgeHub() {
                 <h1 className="text-3xl font-bold text-foreground">{t("knowledge_hub")}</h1>
                 <p className="text-muted-foreground">{t("explore_resources_to_enhance_your_farm_management")}</p>
               </div>
-              <Button variant="outline" size="sm">
+              <Button variant="outline" size="sm" onClick={() => {
+                setSearchQuery("");
+                setSelectedCategory("All");
+              }}>
                 <Filter size={16} className="mr-2" />
                 {t("filter")}
               </Button>

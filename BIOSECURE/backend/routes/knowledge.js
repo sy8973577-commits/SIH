@@ -1,10 +1,9 @@
-
 const express = require('express');
 const router = express.Router();
 const KnowledgeArticle = require('../models/KnowledgeArticle');
+const { logActivity } = require('../middleware/activityLogger');
 const multer = require('multer');
 const path = require('path');
-const logActivity = require('../middleware/activityLogger'); // Import logActivity
 const auth = require('../middleware/auth');
 
 // Configure Multer for file uploads
@@ -99,4 +98,3 @@ router.post('/', upload.single('pdfFile'), async (req, res) => {
 });
 
 module.exports = router;
-

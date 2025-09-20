@@ -40,6 +40,7 @@ const HealthRecordSchema = new mongoose.Schema({
   recordedBy: {
     type: String, // e.g., "Farmer", "Vet"
   },
+  status: { type: String, enum: ['alive', 'dead', 'recovered'], default: 'alive' }, // Added status field
 }, { timestamps: true });
 
 module.exports = mongoose.model('HealthRecord', HealthRecordSchema);

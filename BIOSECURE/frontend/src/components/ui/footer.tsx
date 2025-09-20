@@ -50,13 +50,10 @@ export function Footer() {
                 <Mail size={16} className="text-muted-foreground" />
                 <span className="text-muted-foreground">support@biosecurefarm.com</span>
               </div>
-              <div className="flex items-center space-x-3 text-sm">
-                <Phone size={16} className="text-muted-foreground" />
-                <span className="text-muted-foreground">+91 1800-123-4567</span>
-              </div>
+
               <div className="flex items-center space-x-3 text-sm">
                 <MapPin size={16} className="text-muted-foreground" />
-                <span className="text-muted-foreground">New Delhi, India</span>
+                <span className="text-muted-foreground">India</span>
               </div>
             </div>
           </div>
